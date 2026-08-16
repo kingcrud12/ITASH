@@ -5,7 +5,7 @@
 
 **Version :** 1.0
 **Date :** 15 Août 2026
-**Auteur :** Hugo Testas (Candidat Ingénieur Fullstack)
+**Auteur :** Yann Dipita (Candidat Ingénieur Logiciel)
 **Destinataire :** Département IT & Customer Care
 
 ---
@@ -17,7 +17,7 @@
 
 | Version | Date | Auteur | Description des modifications |
 |---------|------|--------|-------------------------------|
-| 1.0 | 15/08/2026 | H. Testas | Création initiale du document |
+| 1.0 | 15/08/2026 | Y. Dipita | Création initiale du document |
 
 <br>
 
