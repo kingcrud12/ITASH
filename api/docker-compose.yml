@@ -1,0 +1,45 @@
+services:
+  # Base de données Relationnelle (Stockage principal)
+  postgres:
+    image: postgres:16-alpine
+    container_name: itash-postgres
+    environment:
+      POSTGRES_USER: itash_user
+      POSTGRES_PASSWORD: itash_password
+      POSTGRES_DB: itash_db
+    ports:
+      - "5432:5432" # Expose le port 5432 vers votre Mac
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persistance des données même si le conteneur s'arrête
+    restart: unless-stopped
+
+  # Base de données NoSQL / Cache en mémoire
+  redis:
+    image: redis:7-alpine
+    container_name: itash-redis
+    ports:
+      - "6379:6379" # Expose le port 6379 vers votre Mac
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  # Message Broker (Gestion des événements asynchrones)
+  # Nous utilisons Kafka en mode "KRaft" (sans Zookeeper) pour que ce soit plus léger.
+  kafka:
+    image: confluentinc/confluent-local:7.5.0
+    container_name: itash-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    restart: unless-stopped
+
+# Définition des "volumes" (Disques durs virtuels gérés par Docker)
+# Cela permet de ne pas perdre vos tables SQL ou vos messages Kafka quand vous éteignez Docker.
+volumes:
+  postgres_data:
+  redis_data:
+  kafka_data:
